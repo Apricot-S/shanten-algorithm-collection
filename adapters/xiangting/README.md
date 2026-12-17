@@ -30,4 +30,4 @@ The public API validates the hand and requires 3m + 1 or 3m + 2 concealed tiles.
 
 The adapter subtracts one from the general-form replacement number to obtain
 the shanten number. The shared correctness suite skips only `incomplete_hand`
-because the upstream API rejects the six-tile hand `234p567s` with `InvalidTileCount(6)`.
+because the upstream API returns an `InvalidTileCount` error for incomplete hands.
