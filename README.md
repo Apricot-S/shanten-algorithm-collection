@@ -27,6 +27,10 @@ The historical decomposition variants preserve their source algorithms. Their kn
 
 `decomp`, `decomp_pruned`, and `decomp_ara` also ignore `test_shanten_incomplete_hand_4_melds_without_a_pair`; `decomp_kobayashi` passes that case.
 
+The [xiangting adapter](adapters/xiangting/README.md) runs the shared suite using
+the general-form result from version 7.0.0. It skips only the incomplete-hand
+case because the upstream API rejects the six-tile input `234p567s`.
+
 ## Tests and benchmarks
 
 Replace `your_algorithm` with the package you are adding or modifying.

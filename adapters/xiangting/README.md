@@ -5,7 +5,7 @@ This crate adapts `xiangting` to the shared benchmark harness.
 ## Upstream and pinned version
 
 - Source: <https://github.com/Apricot-S/xiangting>
-- Version: 6.0.2
+- Version: 7.0.0
 
 ## License
 
@@ -13,19 +13,21 @@ MIT License. See the workspace `THIRD-PARTY-NOTICES.md`.
 
 ## Adapter configuration
 
-- Four-player rules (`PlayerCount::Four`)
-- The upstream public replacement-number API
+- Four-player rules: `PlayerCount::Four`
+- General-form replacement number: `calculate_replacement_number(hand, PlayerCount::Four)?.standard`
 
 ## Calculation scope
 
-The result is the minimum over the general form, Seven Pairs, and Thirteen Orphans.
-The public upstream function cannot be restricted to the general form.
+The adapter uses only the general-form result. For 13 or 14 concealed tiles,
+the upstream function also calculates Seven Pairs and Thirteen Orphans,
+so benchmark timings include that work.
 
 ## Validation
 
-Upstream input validation is enabled by the public API.
+The public API validates the hand and requires 3m + 1 or 3m + 2 concealed tiles.
 
 ## Result meaning
 
-The upstream replacement number is converted to the conventional shanten number by subtracting one.
-Because special hand forms and validation are included, benchmark timings also include their overhead.
+The adapter subtracts one from the general-form replacement number to obtain
+the shanten number. The shared correctness suite skips only `incomplete_hand`
+because the upstream API rejects the six-tile hand `234p567s` with `InvalidTileCount(6)`.
