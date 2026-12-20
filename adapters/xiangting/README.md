@@ -5,7 +5,7 @@ This crate adapts `xiangting` to the shared benchmark harness.
 ## Upstream and pinned version
 
 - Source: <https://github.com/Apricot-S/xiangting>
-- Version: 7.0.0
+- Version: 7.0.1
 
 ## License
 

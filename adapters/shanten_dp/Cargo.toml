@@ -27,4 +27,4 @@ workspace = true
 
 [dependencies]
 common.workspace = true
-shanten-dp = "=0.3.2"
+shanten-dp = "=0.3.3"

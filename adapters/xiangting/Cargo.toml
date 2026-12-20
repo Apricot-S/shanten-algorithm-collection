@@ -27,4 +27,4 @@ workspace = true
 
 [dependencies]
 common.workspace = true
-xiangting = "=7.0.0"
+xiangting = "=7.0.1"
